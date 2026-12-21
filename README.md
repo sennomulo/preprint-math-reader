@@ -68,7 +68,3 @@ python scripts/verify_pdf.py `
 - 习题分页与 LaTeX 超链接工程。
 
 案例中的具体定理锚点、常见错误与修复方式见 `references/evidence-ledger.md` 与 `references/latex-hyperlink-qa.md`。
-
-## 许可
-
-MIT License。见 `LICENSE`。
