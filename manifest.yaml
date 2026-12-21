@@ -1,0 +1,34 @@
+name: preprint-math-reader
+version: 1.0.0
+description: >
+  Turn frontier mathematics preprints into rigorous, self-study Chinese math
+  readers: fix versions and evidence status, build an evidence ledger, write
+  with examples-first and guess-first chapter contracts, design exercises with
+  hints and separate solution pages, build a single LaTeX/TikZ PDF, add working
+  chapter/theorem/exercise hyperlinks, and verify the final artifact.
+
+always_load:
+  - SKILL.md
+
+references:
+  on_demand:
+    - condition: investigating preprints, fixing theorem numbers, checking Lean/Comparator scope, or building an evidence ledger
+      path: references/evidence-ledger.md
+    - condition: designing the book's narrative spine, chapter contracts, style rules, or review checklists
+      path: references/book-architecture.md
+    - condition: designing exercises, hints, subparts, dependency audits, or solution pages
+      path: references/exercise-design.md
+    - condition: configuring LaTeX layout, hyperref, anchors, cross-reference macros, or PDF link QA
+      path: references/latex-hyperlink-qa.md
+
+templates:
+  on_demand:
+    - condition: drafting or reviewing a new chapter
+      path: templates/chapter-contract.md
+    - condition: writing a LaTeX preamble with working internal links
+      path: templates/preamble-snippets.tex
+
+scripts:
+  on_demand:
+    - condition: verifying page size, bookmarks, links, reference targets, banned words, or build log
+      path: scripts/verify_pdf.py

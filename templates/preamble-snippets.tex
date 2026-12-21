@@ -1,0 +1,85 @@
+% ------------------------------------------------------------------
+% Hyperref, anchors, cross-reference macros, exercise/solution headings
+% Copy into your preamble after colors and tcolorbox are defined.
+% ------------------------------------------------------------------
+
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=indigo,
+  citecolor=teal,
+  linktoc=all,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdfborder={0 0 0},
+  pdftitle={Book title},
+  pdfsubject={Subject},
+  pdfkeywords={keyword1, keyword2}
+}
+
+% ---- theorem/definition/corollary anchors with correct \ref number ----
+\makeatletter
+\newcommand{\anchor}[2]{%
+  \phantomsection
+  \def\@currentlabel{#2}%
+  \label{#1}%
+}
+\makeatother
+
+% Usage:
+%   \anchor{thm:1.2}{1.2}
+%   \begin{thmbox}{定理 1.2（...）}
+%   ...
+%   \end{thmbox}
+
+% ---- cross-reference macros ----
+\newcommand{\chapref}[1]{\hyperref[chap:#1]{第 #1 章}}
+\newcommand{\thmref}[1]{\hyperref[thm:#1]{定理 #1}}
+\newcommand{\defref}[1]{\hyperref[def:#1]{定义 #1}}
+\newcommand{\corref}[1]{\hyperref[cor:#1]{推论 #1}}
+\newcommand{\exref}[1]{\hyperref[ex:#1]{习题 #1}}
+\newcommand{\solref}[1]{\hyperref[sol:#1]{解答 #1}}
+\newcommand{\appref}{\hyperref[chap:appendix]{附录 A}}
+
+% ---- exercise heading: starts a new page, adds TOC entry and PDF bookmark ----
+\newcommand{\exerciseheading}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{习题 #1}%
+  \markboth{习题 #1}{习题 #1}%
+  \section*{习题 #1}%
+  \label{sec:ex:#1}%
+  \noindent\textcolor{softgray}{\small 以下习题只使用本章及此前已经讲过的内容。标有“提示”的题目，可以先看提示，再独立完成。}\par\smallskip}
+
+% ---- solution heading: MUST start a new page ----
+\newcommand{\solutionheading}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{习题解答 #1}%
+  \markboth{习题解答 #1}{习题解答 #1}%
+  \section*{习题解答 #1}%
+  \label{sec:sol:#1}%
+  \noindent\textcolor{softgray}{\small 以下解答与题目分开排版；每题给出完整推理，而不只是最终答案。}\par\smallskip}
+
+% ---- hint inside an exercise ----
+\newcommand{\hint}[1]{\par\smallskip\noindent{\small\color{softgray}\textbf{提示：}#1}\par}
+
+% ---- solution item with anchor ----
+\makeatletter
+\newcommand{\solitem}[1]{%
+  \par\medskip\noindent
+  \phantomsection
+  \def\@currentlabel{#1}%
+  \label{sol:#1}%
+  \textbf{\textcolor{indigo}{#1}}\quad
+}
+\makeatother
+
+% ---- optional: label a chapter and sections ----
+% \chapter{...}\label{chap:1}
+% \section{...}\label{sec:1-1}
+% Unnumbered subsection:
+% \phantomsection\subsection*{...}\label{sec:5-fixedline}
